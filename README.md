@@ -115,8 +115,8 @@ To use the assets from another repository, pin a release archive, as
 To download one file, use `curl` on the raw SVG:
 
 ```sh
-curl -O https://raw.githubusercontent.com/phosphor-works/branding/main/svg/square/dark/phosphor.svg
-curl -O https://raw.githubusercontent.com/phosphor-works/branding/main/svg/circle/dark/phosphor.svg
+curl -O https://raw.githubusercontent.com/phosphorworks/branding/main/svg/square/dark/phosphor.svg
+curl -O https://raw.githubusercontent.com/phosphorworks/branding/main/svg/circle/dark/phosphor.svg
 ```
 
 ## Mascots
@@ -252,7 +252,7 @@ To use it as a palette that does not change with the wallpaper, download it:
 ```sh
 mkdir -p ~/.config/plasmazones
 curl -L \
-    https://raw.githubusercontent.com/phosphor-works/branding/main/palette/phosphor.toml \
+    https://raw.githubusercontent.com/phosphorworks/branding/main/palette/phosphor.toml \
     -o ~/.config/plasmazones/palette.toml
 ```
 
@@ -270,7 +270,7 @@ these commands:
 ```sh
 mkdir -p ~/.config/matugen/templates
 curl -L \
-    https://raw.githubusercontent.com/phosphor-works/branding/main/matugen/templates/phosphor-palette.toml \
+    https://raw.githubusercontent.com/phosphorworks/branding/main/matugen/templates/phosphor-palette.toml \
     -o ~/.config/matugen/templates/phosphor-palette.toml
 cat matugen/config.example.toml >> ~/.config/matugen/config.toml   # merge by hand
 matugen image /path/to/wallpaper.png
