@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <svg viewBox="184 184 656 656" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
   <title id="title">Cresset</title>
-  <!-- Cresset mark: single colour via currentColor (inherits text color). -->
+  <!-- Cresset mark: single color via currentColor (inherits text color). -->
   <g fill="currentColor">
     <path d="M512 212 C536 292 572 342 580 404 C596 380 612 344 618 300 C664 372 672 470 622 548 C560 572 464 572 402 548 C352 470 360 372 406 300 C412 344 428 380 444 404 C452 342 488 292 512 212 Z"/>
     <path d="M318 548 C356 704 668 704 706 548 C640 624 384 624 318 548 Z"/>

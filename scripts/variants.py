@@ -63,7 +63,7 @@ class RoundedRect:
         self.x0, self.y0, self.x1, self.y1, self.rx = x0, y0, x0 + size, y0 + size, rx
         x0, y0, x1, y1, r = self.x0, self.y0, self.x1, self.y1, rx
         h = math.pi / 2
-        # ("line", start, end) or ("arc", centre, start_angle)
+        # ("line", start, end) or ("arc", center, start_angle)
         self.pieces = [
             ("line", (x0 + r, y0), (x1 - r, y0)),
             ("arc", (x1 - r, y0 + r), -h),

@@ -67,7 +67,7 @@ def star(cx, cy, r, fill, op=1.0):
 
 
 def eye(p, n, cx, cy, rx, ry, halo=False):
-    """A stylised eye: a dark oval, a glow reflected along its lower edge and
+    """A stylized eye: a dark oval, a glow reflected along its lower edge and
     two catchlights. halo=True adds a soft light ring so the eye holds
     against a bright surface."""
     cid = f"{p}eye{n}"
@@ -445,7 +445,7 @@ def nocti():
 # ── Output ───────────────────────────────────────────────────────────────────
 
 def mark(title, desc, defs, body, scale=1.0):
-    """The mascot alone on a transparent 512 canvas, scaled about its centre."""
+    """The mascot alone on a transparent 512 canvas, scaled about its center."""
     if scale != 1.0:
         body = f'<g transform="translate({f(256 * (1 - scale))} {f(256 * (1 - scale))}) scale({scale})">{body}</g>'
     return (

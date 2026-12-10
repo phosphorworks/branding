@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <svg viewBox="202 202 620 620" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
   <title id="title">Afterglow</title>
-  <!-- Afterglow mark: single colour via currentColor (inherits text color). -->
+  <!-- Afterglow mark: single color via currentColor (inherits text color). -->
   <g fill="currentColor">
     <path d="M512 230 C484 410 394 650 286 794 C336 614 424 374 512 230 Z"/>
     <path d="M512 230 C600 374 688 614 738 794 C630 650 540 410 512 230 Z"/>
