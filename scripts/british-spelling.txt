@@ -1,0 +1,40 @@
+# SPDX-FileCopyrightText: 2026 Phosphor Works Team
+# SPDX-License-Identifier: CC0-1.0
+#
+# The British spellings that the text checks of the suite report. Each line that
+# does not start with "#" is one alternative of a regular expression. A check joins
+# the lines with "|" and matches the result as a whole word, with case ignored.
+# Use the Perl syntax that Python re and QRegularExpression both read.
+#
+# workspace/tools/sync writes this file into each repository that has a check that
+# reads it. Change it in workspace/sync/british-spelling.txt and run tools/sync.
+\w*colour\w*
+grey\w*
+\w*centre[sd]?
+\w*centring
+\w*behaviour\w*
+\w*favour\w*
+\w*neighbour\w*
+\w*honour\w*
+\w*harbour\w*
+\w*vapour\w*
+\w*flavour\w*
+\w*labour\w*
+\w*armour\w*
+\w*rumour\w*
+\w*metres?
+\w*litres?
+\w*fibres?
+\w*theatres?
+\w*catalogue[sd]?
+defence[sd]?
+offence[sd]?
+licence[sd]?
+artefacts?
+judgements?
+acknowledgements?
+manoeuvr\w*
+focuss(?:ed|es|ing)
+\w*(?:travel|model|signal|cancel|dial|level|label|bevel|fuel|tunnel|channel|counsel|total|equal|jewel|marvel|panel|quarrel|rival|pedal|shovel|swivel|duel|grovel|ravel)l(?:ed|ing|er|ers)
+\w*(?:optim|normal|initial|organ|recogn|visual|custom|random|stabil|material|minim|maxim|synchron|summar|priorit|serial|categor|emphas|real|final|personal|central|util|author|capital|sanit|special|general|harmon|polar|equal|neutral|anod|energ|textur|styl|memo|raster|canonical|local|token|standard|virtual|character|parameter|parametr|vector|quant|discret|linear|global|symbol|digit|amort|critic|apolog|modern|legal|mobil|trivial|commercial|industrial|immun|subsid|jeopard|mesmer|patron|scrutin|sympath|theor|terror|item|agon|fossil|hypothes|empath|crystall|deodor|dramat|econom|familiar|formal|human|ideal|individual|internal|liberal|moral|national|natural|penal|plagiar|popular|pressur|privat|rational|regular|revital|ritual|scandal|secular|sensit|social|stigmat|tranquil|vandal|verbal|vocal|weather|motor|colon|lion|accessor|containe|hospital|tyrann|urban|womanis)is(?:e|ed|es|ing|ation|ations|able|er|ers)
+\w*(?:anal|paral|catal|electrol|hydrol)ys(?:e|ed|es|ing|er|ers)

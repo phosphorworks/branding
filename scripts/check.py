@@ -7,7 +7,9 @@ Every icon in svg/square and svg/circle must be accessible: role="img",
 aria-labelledby="title desc", and one non-empty <title id="title"> and
 <desc id="desc">. Screen readers announce both, so they follow the suite's
 plain-prose rules: no em or en dash, no spaced hyphen standing in for a dash,
-and no semicolon joining two clauses. The circle variants must also be up to
+no semicolon joining two clauses, and American spelling. The British spellings
+are the list of the suite in scripts/british-spelling.txt, which
+workspace/tools/sync writes. The circle variants must also be up to
 date with the squares (scripts/variants.py --check).
 
     python3 scripts/check.py      # exit 1 and list every problem
@@ -20,6 +22,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 FRAMED = ("square", "circle")
+_BRITISH = [line for line in (ROOT / "scripts" / "british-spelling.txt").read_text().splitlines()
+            if line and not line.startswith("#")]
+BRITISH_SPELLING = re.compile(r"\b(" + "|".join(_BRITISH) + r")\b", re.IGNORECASE)
 
 
 def problems_in(path: Path) -> list[str]:
@@ -46,6 +51,8 @@ def problems_in(path: Path) -> list[str]:
             found.append(f"{rel}: <{tag}> uses a spaced hyphen as a dash")
         if ";" in prose:
             found.append(f"{rel}: <{tag}> joins clauses with a semicolon")
+        for word in BRITISH_SPELLING.finditer(prose):
+            found.append(f"{rel}: <{tag}> uses the British spelling {word.group(0)!r}")
     return found
 
 
