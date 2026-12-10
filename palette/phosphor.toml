@@ -23,7 +23,7 @@ description = "PlasmaZones signature palette — cyan → blue → purple → ro
 author      = "Phosphor Works Team"
 version     = "1.0"
 # Primary accent is blue; the logo gradient sweeps from cyan through
-# blue and purple to rose, with blue sitting at the visual centre.
+# blue and purple to rose, with blue sitting at the visual center.
 source      = "#3B82F6"
 
 # ── Brand colors (literal SVG gradient stops) ───────────────────────────────

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <svg viewBox="208 208 608 608" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
   <title id="title">Illume</title>
-  <!-- Illume mark: single colour via currentColor (inherits text color). -->
+  <!-- Illume mark: single color via currentColor (inherits text color). -->
   <g fill="currentColor">
     <path d="M236 512 C350 236 674 236 788 512 C674 318 350 318 236 512 Z"/>
     <path d="M236 512 C350 788 674 788 788 512 C674 706 350 706 236 512 Z"/>

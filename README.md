@@ -39,7 +39,7 @@ svg/                                brand icons, by shape then theme
     │   ├── cresset.svg
     │   └── illume.svg
     ├── light/                      deep gradient, for light backgrounds
-    └── mono/                       single colour via currentColor
+    └── mono/                       single color via currentColor
 └── mascot/                         the mascots, generated (see below)
     ├── glim.svg                    standalone, transparent background
     ├── wisp.svg

@@ -2,7 +2,7 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 <svg viewBox="197 197 630 630" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
   <title id="title">Glisten</title>
-  <!-- Glisten mark: single colour via currentColor (inherits text color). -->
+  <!-- Glisten mark: single color via currentColor (inherits text color). -->
   <g fill="currentColor">
     <path d="M240 593 A206 206 0 1 1 652 593 A206 206 0 1 1 240 593 Z M318 581 A140 140 0 1 0 598 581 A140 140 0 1 0 318 581 Z"/>
     <path d="M402 581 A56 56 0 1 1 514 581 A56 56 0 1 1 402 581 Z"/>
