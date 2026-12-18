@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2026 Phosphor Works Team
 # SPDX-License-Identifier: CC-BY-SA-4.0
-"""Check the framed icons before a release.
+"""Check the framed icons and generated SVGs before a release.
 
 Every icon in svg/square and svg/circle must be accessible: role="img",
 aria-labelledby="title desc", and one non-empty <title id="title"> and
@@ -9,8 +9,9 @@ aria-labelledby="title desc", and one non-empty <title id="title"> and
 plain-prose rules: no em or en dash, no spaced hyphen standing in for a dash,
 no semicolon joining two clauses, and American spelling. The British spellings
 are the list of the suite in scripts/british-spelling.txt, which
-workspace/tools/sync writes. The circle variants must also be up to
-date with the squares (scripts/variants.py --check).
+workspace/tools/sync writes. The circle variants must also match the squares
+(scripts/variants.py --check), and the cursor SVGs must match the generator
+(scripts/cursors.py --check).
 
     python3 scripts/check.py      # exit 1 and list every problem
 """
@@ -56,15 +57,33 @@ def problems_in(path: Path) -> list[str]:
     return found
 
 
+def _run_check(script_name: str) -> list[str]:
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / script_name), "--check"],
+        capture_output=True,
+        text=True,
+        timeout=60,
+    )
+    if result.returncode == 0:
+        return []
+    lines = [
+        line
+        for stream in (result.stdout, result.stderr)
+        for line in stream.splitlines()
+        if line.strip()
+    ]
+    if not lines:
+        lines.append(f"scripts/{script_name} --check failed with exit code {result.returncode}")
+    return lines
+
+
 def main() -> int:
     problems: list[str] = []
     for shape in FRAMED:
         for path in sorted((ROOT / "svg" / shape).glob("*/*.svg")):
             problems.extend(problems_in(path))
-    variants = subprocess.run([sys.executable, str(ROOT / "scripts" / "variants.py"), "--check"],
-                              capture_output=True, text=True)
-    if variants.returncode != 0:
-        problems.extend(line for line in variants.stdout.splitlines() if line)
+    problems.extend(_run_check("variants.py"))
+    problems.extend(_run_check("cursors.py"))
     for problem in problems:
         print(problem)
     return 1 if problems else 0
