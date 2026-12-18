@@ -10,8 +10,8 @@ path = [".claude/settings.json", ".gitignore"]
 SPDX-FileCopyrightText = "2026 Phosphor Works Team"
 SPDX-License-Identifier = "CC0-1.0"
 
-# The brand assets: the mark, the app icons and the mascots, as SVG files
-# with no header.
+# The brand assets: the mark, the app icons, the mascots and the cursors, as
+# SVG files with no header.
 [[annotations]]
 path = ["svg/**/*.svg"]
 SPDX-FileCopyrightText = "2026 Phosphor Works Team"

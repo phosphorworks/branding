@@ -8,3 +8,5 @@ Thumbs.db
 
 # Ad-hoc output. The PNGs in png/ are sources, not output.
 out/
+__pycache__/
+*.pyc

@@ -20,7 +20,9 @@ jobs:
       - uses: actions/checkout@v7
       - name: Install librsvg
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends librsvg2-bin
-      - name: Check icons
+      - name: Check icons and cursor SVGs
         run: python3 scripts/check.py
+      - name: Test cursor themes
+        run: python3 scripts/test_cursors.py
       - name: Build the release archive
         run: scripts/build-release.sh "0.0.0-ci" dist

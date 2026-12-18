@@ -32,4 +32,4 @@ jobs:
             "dist/phosphor-branding-${version}.tar.gz" \
             "dist/phosphor-branding-${version}.tar.gz.sha256" \
             --title "Branding ${version}" \
-            --notes "Icons, source SVGs, palette and matugen template for the Phosphor suite. Pin \`phosphor-branding-${version}.tar.gz\` by its SHA-256 and install icons with \`cmake/PhosphorBranding.cmake\`."
+            --notes "Icons, cursor themes, source SVGs, palette and matugen template for the Phosphor suite. Pin \`phosphor-branding-${version}.tar.gz\` by its SHA-256 and install icons or cursor themes with \`cmake/PhosphorBranding.cmake\`."

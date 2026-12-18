@@ -8,9 +8,10 @@
 #
 # writes <out dir>/phosphor-branding-<version>.tar.gz and its .sha256. The
 # archive holds the framed icons as hicolor (dark themes) and hicolor-light
-# trees, scalable and rendered to PNG, the source svg/ tree (square, circle,
-# mark and mascot artwork, for sites and documents), the palette, the matugen
-# template, cmake/PhosphorBranding.cmake and the license. The tarball is reproducible:
+# trees, scalable and rendered to PNG, the Phosphor and Phosphor-Light XCursor
+# themes under cursors/, the source svg/ tree (square, circle, mark, mascot and
+# cursor artwork, for sites and documents), the palette, the matugen template,
+# cmake/PhosphorBranding.cmake and the license. The tarball is reproducible:
 # sorted entries, fixed times and owners, so the same tree gives the same
 # SHA-256. Needs rsvg-convert (librsvg).
 set -euo pipefail
@@ -44,6 +45,8 @@ for pair in dark:hicolor light:hicolor-light; do
 done
 
 cp -r "$root/svg" "$dest/svg"
+python3 "$root/scripts/cursors.py" --build "$dest/cursors"
+python3 "$root/scripts/test_cursors.py" "$dest/cursors"
 cp -r "$root/palette" "$dest/palette"
 mkdir -p "$dest/matugen"
 cp -r "$root/matugen/templates" "$dest/matugen/templates"
