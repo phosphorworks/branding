@@ -106,7 +106,7 @@ The inner content makes each icon different:
 | `plasmazones-editor` | The zone motif in a canvas mark |
 | `plasmazones-settings` | The zone motif in a cog outline |
 | `lambent` | A curved L that holds a small flame |
-| `afterglow` | A tapered A with a split elliptical crossbar, as in the Phosphor mark |
+| `afterglow` | A curved dusk horizon and two fading twilight sky bands beneath a four-pointed evening star |
 | `facet` | A brilliant-cut gem seen from above, with an octagonal table and eight star facets |
 | `limn` | A slanted pen nib, split by its slit and vent, that draws a tapered stroke |
 | `glisten` | A lens ring around a record dot, with a four-pointed glint of light on its rim |

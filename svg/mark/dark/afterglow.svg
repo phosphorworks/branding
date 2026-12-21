@@ -1,13 +1,13 @@
 <!-- SPDX-FileCopyrightText: 2026 Phosphor Works Team -->
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
-<svg viewBox="202 202 620 620" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
+<svg viewBox="222 197 580 580" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
   <title id="title">Afterglow</title>
   <!-- Afterglow mark: flat gradient, badge-free. Pair with a dark or transparent background. -->
-  <defs><linearGradient id="m" x1="330" y1="250" x2="694" y2="780" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.55" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs>
+  <defs><linearGradient id="m" x1="280" y1="224" x2="744" y2="750" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22D3EE"/><stop offset="0.40" stop-color="#3B82F6"/><stop offset="0.72" stop-color="#A855F7"/><stop offset="1" stop-color="#F43F5E"/></linearGradient></defs>
   <g fill="url(#m)">
-    <path d="M512 230 C484 410 394 650 286 794 C336 614 424 374 512 230 Z"/>
-    <path d="M512 230 C600 374 688 614 738 794 C630 650 540 410 512 230 Z"/>
-    <path d="M298 486 C340 564 416 600 492 604 C478 620 466 628 450 626 C372 616 312 566 298 486 Z"/>
-    <path d="M532 604 C608 600 684 564 726 486 C712 566 652 616 574 626 C558 628 546 620 532 604 Z"/>
+    <path d="M512 224 Q533 303 612 324 Q533 345 512 424 Q491 345 412 324 Q491 303 512 224 Z"/>
+    <path d="M333.9 496.5 A519.3 519.3 0 0 1 690.1 496.5 A9 9 0 0 1 686.2 514.1 A2146.9 2146.9 0 0 0 337.8 514.1 A9 9 0 0 1 333.9 496.5 Z" opacity="0.46"/>
+    <path d="M291.3 600.0 A503.4 503.4 0 0 1 732.7 600.0 A12 12 0 0 1 725.5 622.9 A1444.9 1444.9 0 0 0 298.5 622.9 A12 12 0 0 1 291.3 600.0 Z" opacity="0.76"/>
+    <path d="M281.8 715.7 A405.3 405.3 0 0 1 742.2 715.7 A18 18 0 0 1 729.0 749.2 A1790.7 1790.7 0 0 0 295.0 749.2 A18 18 0 0 1 281.8 715.7 Z"/>
   </g>
 </svg>
