@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Afterglow: a tapered A with a split elliptical crossbar, in the Phosphor family. -->
+<!-- Afterglow: a curved dusk horizon with fading twilight sky bands beneath an evening star, in the Phosphor family. -->
 <svg width="1024" height="1024" viewBox="96 96 832 832" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
   <title id="title">Afterglow</title>
-  <desc id="desc">A sculpted A formed by tapered strokes and a split elliptical crossbar inside a gradient frame.</desc>
+  <desc id="desc">A curved dusk horizon with two fading twilight sky bands below a four-pointed evening star inside a gradient frame.</desc>
   <defs>
     <linearGradient id="gBorder" x1="120" y1="120" x2="904" y2="904" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#0EA5E9"/>
@@ -21,12 +21,13 @@
       <stop offset="1" stop-color="#F0C2D1"/>
     </linearGradient>
 
-    <!-- Foreground sits on the pastel-tinted panel — dropped two
-         shades to sky-800 / violet-900 / rose-800 so the motif
-         stays high-contrast across the whole sweep. -->
-    <linearGradient id="gZones" x1="330" y1="250" x2="694" y2="780" gradientUnits="userSpaceOnUse">
+    <!-- Foreground sits on the pastel-tinted panel, dropped two
+         shades to sky-800, blue-700, violet-800 and rose-900 so
+         the motif stays high-contrast across the whole sweep. -->
+    <linearGradient id="gZones" x1="280" y1="224" x2="744" y2="750" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#075985"/>
-      <stop offset="0.55" stop-color="#4C1D95"/>
+      <stop offset="0.40" stop-color="#1D4ED8"/>
+      <stop offset="0.72" stop-color="#5B21B6"/>
       <stop offset="1" stop-color="#881337"/>
     </linearGradient>
 
@@ -58,16 +59,12 @@
     <path data-glow="790 580 460" d="M452 892 A460 460 0 0 1 685.6 132 L722 132 A170 170 0 0 1 892 302 L892 722 A170 170 0 0 1 722 892 L452 892 Z" fill="#7C3AED" opacity="0.10"/>
     <path data-glow="740 360 390" d="M892 719.2 A390 390 0 0 1 423.6 132 L722 132 A170 170 0 0 1 892 302 L892 719.2 Z" fill="#E11D48" opacity="0.08"/>
 
-    <!-- Tapered blades and an interrupted ellipse echo the Phosphor mark. -->
+    <!-- An evening star above two fading twilight sky bands and a curved dusk horizon. -->
     <g fill="url(#gZones)">
-      <path d="M512 230 C484 410 394 650 286 794 C336 614 424 374 512 230 Z"/>
-      <path d="M512 230 C600 374 688 614 738 794 C630 650 540 410 512 230 Z"/>
-      <path d="M298 486 C340 564 416 600 492 604
-               C478 620 466 628 450 626
-               C372 616 312 566 298 486 Z"/>
-      <path d="M532 604 C608 600 684 564 726 486
-               C712 566 652 616 574 626
-               C558 628 546 620 532 604 Z"/>
+      <path d="M512 224 Q533 303 612 324 Q533 345 512 424 Q491 345 412 324 Q491 303 512 224 Z"/>
+      <path d="M333.9 496.5 A519.3 519.3 0 0 1 690.1 496.5 A9 9 0 0 1 686.2 514.1 A2146.9 2146.9 0 0 0 337.8 514.1 A9 9 0 0 1 333.9 496.5 Z" opacity="0.46"/>
+      <path d="M291.3 600.0 A503.4 503.4 0 0 1 732.7 600.0 A12 12 0 0 1 725.5 622.9 A1444.9 1444.9 0 0 0 298.5 622.9 A12 12 0 0 1 291.3 600.0 Z" opacity="0.76"/>
+      <path d="M281.8 715.7 A405.3 405.3 0 0 1 742.2 715.7 A18 18 0 0 1 729.0 749.2 A1790.7 1790.7 0 0 0 295.0 749.2 A18 18 0 0 1 281.8 715.7 Z"/>
     </g>
   </g>
 </svg>
