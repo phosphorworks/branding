@@ -1,0 +1,15 @@
+<!-- SPDX-FileCopyrightText: 2026 Phosphor Works Team -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<svg viewBox="184 184 656 656" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Lanthorn</title>
+  <!-- Lanthorn mark: deep gradient for light backgrounds. -->
+  <defs><linearGradient id="m" x1="330" y1="250" x2="694" y2="780" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#075985"/><stop offset="0.55" stop-color="#4C1D95"/><stop offset="1" stop-color="#881337"/></linearGradient></defs>
+  <g fill="url(#m)">
+    <path d="M450 272 A62 62 0 1 1 574 272 A62 62 0 1 1 450 272 Z M479 272 A33 33 0 1 0 545 272 A33 33 0 1 0 479 272 Z"/>
+    <path d="M512 318 C566 342 644 380 694 422 C604 410 420 410 330 422 C380 380 458 342 512 318 Z"/>
+    <path d="M372 440 C270 530 270 634 372 724 C362 634 362 530 372 440 Z"/>
+    <path d="M652 440 C754 530 754 634 652 724 C662 634 662 530 652 440 Z"/>
+    <path d="M338 746 C420 766 604 766 686 746 C650 832 374 832 338 746 Z"/>
+    <path d="M512 446 Q527 565 610 580 Q527 595 512 714 Q497 595 414 580 Q497 565 512 446 Z"/>
+  </g>
+</svg>
