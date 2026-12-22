@@ -21,6 +21,7 @@ svg/                                brand icons, by shape then theme
 │   │   ├── glisten.svg             Glisten screen capture and recorder
 │   │   ├── cresset.svg             Cresset file explorer
 │   │   ├── illume.svg              Illume image viewer
+│   │   ├── lanthorn.svg            Lanthorn greeter
 │   │   ├── plasmazones.svg         PlasmaZones app icon
 │   │   ├── plasmazones-editor.svg  PlasmaZones layout editor
 │   │   └── plasmazones-settings.svg PlasmaZones settings
@@ -37,7 +38,8 @@ svg/                                brand icons, by shape then theme
     │   ├── limn.svg
     │   ├── glisten.svg
     │   ├── cresset.svg
-    │   └── illume.svg
+    │   ├── illume.svg
+    │   └── lanthorn.svg
     ├── light/                      deep gradient, for light backgrounds
     └── mono/                       single color via currentColor
 ├── mascot/                         the mascots, generated (see below)
@@ -112,6 +114,7 @@ The inner content makes each icon different:
 | `glisten` | A lens ring around a record dot, with a four-pointed glint of light on its rim |
 | `cresset` | A beacon fire, with a three-tongued flame in a crescent bowl on a tapered pole |
 | `illume` | An almond eye of two crescent lids, with a small sun of eight rays as its iris |
+| `lanthorn` | A hand lantern with a ring to carry it, a cap and two curved panes, which holds a four-pointed glint of light |
 
 ## Use
 
