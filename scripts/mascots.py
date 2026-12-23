@@ -4,11 +4,14 @@
 """Generate the Phosphor mascots: Glim, Wisp and Nocti.
 
 Each mascot is drawn as a standalone mark on a transparent background
-(svg/mascot/<name>.svg) and as a Discord style avatar inside the suite's
-gradient ring (svg/mascot/avatar/<name>.svg). When rsvg-convert is installed,
-the script also renders each avatar to 512 x 512 square and circle PNGs under
-png/mascot/<name>/avatar/. The bodies, tentacles, ribbons and rim lights are
-computed, so edit this script rather than the generated files, then run:
+(svg/mascot/<name>.svg), as a Discord style avatar inside the suite's gradient
+ring (svg/mascot/avatar/<name>.svg), and as a 1200 x 480 Discord banner
+(svg/mascot/banner/<name>.svg). When rsvg-convert is installed, the script also
+renders each avatar to 512 x 512 square and circle PNGs under
+png/mascot/<name>/avatar/ and each banner to a 1200 x 480 PNG at
+png/mascot/<name>/banner/<name>_banner.png. The bodies, tentacles, ribbons and
+rim lights are computed, so edit this script rather than the generated files,
+then run:
 
     python3 scripts/mascots.py
 """
@@ -22,6 +25,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "svg" / "mascot"
 PNG_OUT = ROOT / "png" / "mascot"
 AVATAR_PNG_SIZE = 512
+BANNER_WIDTH = 1200
+BANNER_HEIGHT = 480
 
 CYAN, BLUE, PURPLE, ROSE = "#22D3EE", "#3B82F6", "#A855F7", "#F43F5E"
 NAVY, ABYSS, VOID = "#0B1730", "#070F22", "#050916"
@@ -499,8 +504,169 @@ def avatar(title, defs, body, fit):
 # Per mascot framing inside the ring: x, y, scale.
 FIT = {"glim": (14, 32, .93), "wisp": (2.6, -4, .99), "nocti": (-12.8, 16, 1.05)}
 
+# Per mascot framing on the 1200 x 480 Discord banner: x, y, scale.
+# The mascot sits on the right side so the bottom-left Discord avatar stays clear.
+BANNER_FIT = {"glim": (648, 22, .84), "wisp": (655, 26, .86), "nocti": (655, 18, .86)}
+
 # Per mascot scale of the standalone drawing, so its glow clears the canvas edge.
 MARK_SCALE = {"glim": .9}
+
+
+def banner_scene(name: str) -> tuple[str, str]:
+    """Return (defs, background_elements) for a 1200 x 480 mascot banner."""
+    bdefs = [
+        f'<linearGradient id="bn-bg" x1="0" y1="0" x2="1200" y2="480" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0" stop-color="{VOID}"/><stop offset=".45" stop-color="{ABYSS}"/>'
+        f'<stop offset=".85" stop-color="{NAVY}"/><stop offset="1" stop-color="#101F44"/></linearGradient>',
+        f'<linearGradient id="bn-brand" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0" stop-color="{CYAN}" stop-opacity="0"/><stop offset=".25" stop-color="{CYAN}" stop-opacity=".5"/>'
+        f'<stop offset=".55" stop-color="{BLUE}" stop-opacity=".55"/><stop offset=".8" stop-color="{PURPLE}" stop-opacity=".5"/>'
+        f'<stop offset="1" stop-color="{ROSE}" stop-opacity="0"/></linearGradient>',
+        f'<radialGradient id="bn-vignette" cx="220" cy="430" r="420" gradientUnits="userSpaceOnUse">'
+        f'<stop offset="0" stop-color="{VOID}" stop-opacity=".55"/><stop offset="1" stop-color="{VOID}" stop-opacity="0"/></radialGradient>',
+        blur("bn-b8", 8),
+        blur("bn-b18", 18),
+        blur("bn-b36", 36),
+    ]
+    bg = [f'<rect width="{BANNER_WIDTH}" height="{BANNER_HEIGHT}" fill="url(#bn-bg)"/>']
+
+    if name == "nocti":
+        bdefs.append(
+            f'<radialGradient id="bn-aura1" cx="875" cy="215" r="430" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{CYAN}" stop-opacity=".34"/><stop offset=".4" stop-color="{BLUE}" stop-opacity=".18"/>'
+            f'<stop offset=".75" stop-color="{PURPLE}" stop-opacity=".07"/><stop offset="1" stop-color="{PURPLE}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="bn-aura2" cx="380" cy="140" r="340" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{BLUE}" stop-opacity=".16"/><stop offset=".6" stop-color="{PURPLE}" stop-opacity=".06"/>'
+            f'<stop offset="1" stop-color="{VOID}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="bn-ray" x1="0" y1="0" x2="0" y2="1">'
+            f'<stop offset="0" stop-color="#A5F3FC" stop-opacity=".18"/><stop offset=".65" stop-color="{BLUE}" stop-opacity=".05"/>'
+            f'<stop offset="1" stop-color="{BLUE}" stop-opacity="0"/></linearGradient>'
+        )
+        bg.append('<rect width="1200" height="480" fill="url(#bn-aura2)"/>')
+        bg.append('<rect width="1200" height="480" fill="url(#bn-aura1)"/>')
+        # Soft caustic light shafts from the upper right surface
+        for pts_str, op in (
+            ("M740 -20 L835 -20 L650 480 L515 480Z", ".55"),
+            ("M920 -20 L1050 -20 L920 480 L760 480Z", ".45"),
+            ("M470 -20 L550 -20 L380 480 L280 480Z", ".3"),
+        ):
+            bg.append(f'<path d="{pts_str}" fill="url(#bn-ray)" opacity="{op}" filter="url(#bn-b18)"/>')
+        # Flowing bioluminescent water currents across the open left canvas
+        for d, w, op in (
+            ("M-40 310 C180 240 390 360 630 270 C790 210 960 270 1240 190", 3.2, ".45"),
+            ("M-40 185 C210 125 430 225 690 155 C860 110 1020 170 1240 120", 2.2, ".35"),
+        ):
+            bg.append(f'<path d="{d}" stroke="url(#bn-brand)" stroke-width="{w*3.5}" opacity=".25" filter="url(#bn-b8)"/>')
+            bg.append(f'<path d="{d}" stroke="url(#bn-brand)" stroke-width="{w}" opacity="{op}"/>')
+        # Rising bubbles and subtle sparkles, keeping the bottom-left quiet
+        for x, y, r in (
+            (115, 118, 5.5), (185, 205, 3.8), (270, 92, 4.2), (340, 178, 6.2),
+            (435, 112, 3.6), (510, 245, 5.0), (575, 140, 4.0), (630, 340, 3.8),
+            (460, 355, 4.4), (1095, 128, 4.8), (1135, 290, 3.6), (1080, 395, 4.2),
+        ):
+            bg.append(f'<circle cx="{x}" cy="{y}" r="{r}" stroke="#A5F3FC" stroke-width="1.5" opacity=".5"/>')
+            bg.append(f'<circle cx="{f(x-r*.3)}" cy="{f(y-r*.3)}" r="{f(r*.3)}" fill="#fff" opacity=".65"/>')
+        for x, y, r, col, op in (
+            (150, 74, 8, "#CFFAFE", .55), (395, 76, 6, "#E9D5FF", .5),
+            (545, 198, 9, "#CFFAFE", .6), (295, 260, 5.5, "#FBCFE8", .45),
+            (1115, 86, 8, "#CFFAFE", .55), (1045, 420, 6.5, "#E9D5FF", .45),
+        ):
+            bg.append(star(x, y, r, col, op))
+
+    elif name == "glim":
+        bdefs.append(
+            f'<radialGradient id="bn-aura1" cx="955" cy="325" r="420" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{CYAN}" stop-opacity=".38"/><stop offset=".38" stop-color="{BLUE}" stop-opacity=".18"/>'
+            f'<stop offset=".75" stop-color="{PURPLE}" stop-opacity=".07"/><stop offset="1" stop-color="{PURPLE}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="bn-aura2" cx="270" cy="130" r="360" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{PURPLE}" stop-opacity=".22"/><stop offset=".55" stop-color="{ROSE}" stop-opacity=".08"/>'
+            f'<stop offset="1" stop-color="{VOID}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="bn-trail" x1="60" y1="180" x2="670" y2="230" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{ROSE}" stop-opacity="0"/><stop offset=".28" stop-color="{PURPLE}" stop-opacity=".45"/>'
+            f'<stop offset=".68" stop-color="{BLUE}" stop-opacity=".55"/><stop offset=".88" stop-color="{CYAN}" stop-opacity=".45"/>'
+            f'<stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient>'
+        )
+        bg.append('<rect width="1200" height="480" fill="url(#bn-aura2)"/>')
+        bg.append('<rect width="1200" height="480" fill="url(#bn-aura1)"/>')
+        # Firefly light ribbon drifting softly across the open left sky
+        trail = "M50 185 C190 90 310 275 470 185 C555 140 615 170 670 190"
+        bg.append(f'<path d="{trail}" stroke="url(#bn-trail)" stroke-width="14" stroke-linecap="round" opacity=".28" filter="url(#bn-b8)"/>')
+        bg.append(f'<path d="{trail}" stroke="url(#bn-trail)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="10 14" opacity=".7"/>')
+        # Floating firefly motes along the sky
+        for x, y, r, col, op in (
+            (135, 145, 3.6, ROSE, .7), (225, 130, 4.4, PURPLE, .75), (305, 222, 3.2, BLUE, .65),
+            (415, 218, 4.8, CYAN, .8), (505, 178, 3.8, CYAN, .75), (605, 168, 4.2, "#A5F3FC", .85),
+            (555, 272, 3.0, PURPLE, .6), (365, 118, 3.0, ROSE, .55), (1095, 155, 4.0, "#E9D5FF", .7),
+            (1135, 350, 3.6, CYAN, .75), (1045, 76, 3.2, ROSE, .6),
+        ):
+            bg.append(f'<circle cx="{x}" cy="{y}" r="{f(r*3.2)}" fill="{col}" opacity="{f(op*.4)}" filter="url(#bn-b8)"/>')
+            bg.append(f'<circle cx="{x}" cy="{y}" r="{f(r)}" fill="#ECFEFF" opacity="{f(op)}"/>')
+        for x, y, r, col, op in (
+            (92, 82, 8.5, "#CFFAFE", .6), (265, 68, 6.5, "#FCE7F3", .55),
+            (465, 92, 9.5, "#CFFAFE", .65), (620, 96, 6, "#E9D5FF", .5),
+            (445, 330, 7, "#CFFAFE", .45), (1120, 88, 8, "#E9D5FF", .6),
+        ):
+            bg.append(star(x, y, r, col, op))
+
+    else:  # wisp
+        bdefs.append(
+            f'<radialGradient id="bn-aura1" cx="875" cy="275" r="440" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{PURPLE}" stop-opacity=".4"/><stop offset=".38" stop-color="{ROSE}" stop-opacity=".18"/>'
+            f'<stop offset=".72" stop-color="{BLUE}" stop-opacity=".08"/><stop offset="1" stop-color="{VOID}" stop-opacity="0"/></radialGradient>'
+            f'<radialGradient id="bn-aura2" cx="340" cy="170" r="360" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{ROSE}" stop-opacity=".15"/><stop offset=".55" stop-color="{PURPLE}" stop-opacity=".07"/>'
+            f'<stop offset="1" stop-color="{VOID}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="bn-wisp1" x1="80" y1="300" x2="800" y2="160" gradientUnits="userSpaceOnUse">'
+            f'<stop offset="0" stop-color="{ROSE}" stop-opacity="0"/><stop offset=".35" stop-color="{ROSE}" stop-opacity=".45"/>'
+            f'<stop offset=".7" stop-color="{PURPLE}" stop-opacity=".5"/><stop offset="1" stop-color="{CYAN}" stop-opacity="0"/></linearGradient>'
+        )
+        bg.append('<rect width="1200" height="480" fill="url(#bn-aura2)"/>')
+        bg.append('<rect width="1200" height="480" fill="url(#bn-aura1)"/>')
+        # Soft curling ember trails sweeping across the twilight background
+        for d, w in (
+            ("M80 285 C235 200 365 295 535 190 C635 130 715 170 790 155", 10),
+            ("M150 150 C310 85 455 185 620 115 C700 80 760 105 820 95", 7),
+        ):
+            bg.append(f'<path d="{d}" stroke="url(#bn-wisp1)" stroke-width="{w*2.2}" stroke-linecap="round" opacity=".28" filter="url(#bn-b18)"/>')
+            bg.append(f'<path d="{d}" stroke="url(#bn-wisp1)" stroke-width="{w*.32}" stroke-linecap="round" opacity=".55"/>')
+        # Drifting glowing embers
+        for x, y, r, col in (
+            (145, 195, 3.4, ROSE), (235, 125, 4.2, PURPLE), (325, 225, 3.0, CYAN),
+            (415, 145, 4.6, ROSE), (495, 240, 3.6, PURPLE), (575, 155, 4.2, CYAN),
+            (640, 290, 3.4, ROSE), (520, 92, 3.2, "#E9D5FF"), (1085, 140, 4.0, ROSE),
+            (1130, 265, 3.6, CYAN), (1075, 385, 3.8, PURPLE),
+        ):
+            bg.append(f'<circle cx="{x}" cy="{y}" r="{f(r*3.2)}" fill="{col}" opacity=".45" filter="url(#bn-b8)"/>')
+            bg.append(f'<circle cx="{x}" cy="{y}" r="{f(r)}" fill="{col}"/>')
+            bg.append(f'<circle cx="{x}" cy="{y}" r="{f(r*.45)}" fill="#fff" opacity=".9"/>')
+        for x, y, r, col, op in (
+            (110, 92, 8, "#FCE7F3", .55), (360, 82, 7, "#CFFAFE", .55),
+            (590, 82, 8.5, "#FCE7F3", .6), (455, 340, 6.5, "#CFFAFE", .45),
+            (1125, 92, 8.5, "#FCE7F3", .55),
+        ):
+            bg.append(star(x, y, r, col, op))
+
+    # Gentle bottom-left darkening so a Discord profile avatar sits cleanly on dark navy
+    bg.append(f'<rect width="{BANNER_WIDTH}" height="{BANNER_HEIGHT}" fill="url(#bn-vignette)"/>')
+    return "\n".join(bdefs), "".join(bg)
+
+
+def banner(name: str, title: str, defs: str, body: str, fit: tuple[float, float, float]) -> str:
+    """Discord profile banner: 1200 x 480 with the mascot framed on the right."""
+    x, y, k = fit
+    bdefs, bg = banner_scene(name)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<!-- {title}: a Phosphor mascot banner. Generated by scripts/mascots.py. -->\n'
+        f'<svg width="{BANNER_WIDTH}" height="{BANNER_HEIGHT}" viewBox="0 0 {BANNER_WIDTH} {BANNER_HEIGHT}" '
+        'fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">\n'
+        f'  <title id="title">{title} banner</title>\n'
+        f'  <desc id="desc">{title}, the Phosphor mascot, framed on the right side of a wide deep navy banner.</desc>\n'
+        f'  <defs>{defs}\n{bdefs}\n'
+        f'<clipPath id="bn-clip"><rect width="{BANNER_WIDTH}" height="{BANNER_HEIGHT}"/></clipPath></defs>\n'
+        f'  <g clip-path="url(#bn-clip)">{bg}<g transform="translate({x} {y}) scale({k})">{body}</g></g>\n'
+        '</svg>\n'
+    )
 
 
 def render_avatar_pngs(name: str, avatar_svg: Path, rsvg: str) -> None:
@@ -541,19 +707,42 @@ def render_avatar_pngs(name: str, avatar_svg: Path, rsvg: str) -> None:
     )
 
 
+def render_banner_png(name: str, banner_svg: Path, rsvg: str) -> None:
+    """Render a banner SVG to a 1200 x 480 PNG."""
+    banner_dir = PNG_OUT / name / "banner"
+    banner_dir.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            rsvg,
+            "--width",
+            str(BANNER_WIDTH),
+            "--height",
+            str(BANNER_HEIGHT),
+            "--output",
+            str(banner_dir / f"{name}_banner.png"),
+            str(banner_svg),
+        ],
+        check=True,
+    )
+
+
 def main():
     (OUT / "avatar").mkdir(parents=True, exist_ok=True)
+    (OUT / "banner").mkdir(parents=True, exist_ok=True)
     rsvg = shutil.which("rsvg-convert")
     for name, fn in (("glim", glim), ("wisp", wisp), ("nocti", nocti)):
         title, desc, defs, body = fn()
         (OUT / f"{name}.svg").write_text(mark(title, desc, defs, body, MARK_SCALE.get(name, 1.0)))
         avatar_svg = OUT / "avatar" / f"{name}.svg"
         avatar_svg.write_text(avatar(title, defs, body, FIT[name]))
+        banner_svg = OUT / "banner" / f"{name}.svg"
+        banner_svg.write_text(banner(name, title, defs, body, BANNER_FIT[name]))
         if rsvg:
             render_avatar_pngs(name, avatar_svg, rsvg)
+            render_banner_png(name, banner_svg, rsvg)
     print(f"wrote {OUT.relative_to(ROOT)}")
     if rsvg:
-        print(f"wrote {PNG_OUT.relative_to(ROOT)}/{{glim,wisp,nocti}}/avatar")
+        print(f"wrote {PNG_OUT.relative_to(ROOT)}/{{glim,wisp,nocti}}/{{avatar,banner}}")
 
 
 if __name__ == "__main__":
