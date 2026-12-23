@@ -5,18 +5,23 @@
 
 Each mascot is drawn as a standalone mark on a transparent background
 (svg/mascot/<name>.svg) and as a Discord style avatar inside the suite's
-gradient ring (svg/mascot/avatar/<name>.svg). The bodies, tentacles, ribbons
-and rim lights are computed, so edit this script rather than the SVGs, then
-run:
+gradient ring (svg/mascot/avatar/<name>.svg). When rsvg-convert is installed,
+the script also renders each avatar to 512 x 512 square and circle PNGs under
+png/mascot/<name>/avatar/. The bodies, tentacles, ribbons and rim lights are
+computed, so edit this script rather than the generated files, then run:
 
     python3 scripts/mascots.py
 """
 
 import math
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "svg" / "mascot"
+PNG_OUT = ROOT / "png" / "mascot"
+AVATAR_PNG_SIZE = 512
 
 CYAN, BLUE, PURPLE, ROSE = "#22D3EE", "#3B82F6", "#A855F7", "#F43F5E"
 NAVY, ABYSS, VOID = "#0B1730", "#070F22", "#050916"
@@ -498,13 +503,57 @@ FIT = {"glim": (14, 32, .93), "wisp": (2.6, -4, .99), "nocti": (-12.8, 16, 1.05)
 MARK_SCALE = {"glim": .9}
 
 
+def render_avatar_pngs(name: str, avatar_svg: Path, rsvg: str) -> None:
+    """Render an avatar SVG to 512 x 512 square (opaque VOID) and circle (transparent) PNGs."""
+    avatar_dir = PNG_OUT / name / "avatar"
+    square_dir = avatar_dir / "square"
+    circle_dir = avatar_dir / "circle"
+    square_dir.mkdir(parents=True, exist_ok=True)
+    circle_dir.mkdir(parents=True, exist_ok=True)
+    size = str(AVATAR_PNG_SIZE)
+    subprocess.run(
+        [
+            rsvg,
+            "--width",
+            size,
+            "--height",
+            size,
+            "--background-color",
+            VOID,
+            "--output",
+            str(square_dir / f"{name}.png"),
+            str(avatar_svg),
+        ],
+        check=True,
+    )
+    subprocess.run(
+        [
+            rsvg,
+            "--width",
+            size,
+            "--height",
+            size,
+            "--output",
+            str(circle_dir / f"{name}.png"),
+            str(avatar_svg),
+        ],
+        check=True,
+    )
+
+
 def main():
     (OUT / "avatar").mkdir(parents=True, exist_ok=True)
+    rsvg = shutil.which("rsvg-convert")
     for name, fn in (("glim", glim), ("wisp", wisp), ("nocti", nocti)):
         title, desc, defs, body = fn()
         (OUT / f"{name}.svg").write_text(mark(title, desc, defs, body, MARK_SCALE.get(name, 1.0)))
-        (OUT / "avatar" / f"{name}.svg").write_text(avatar(title, defs, body, FIT[name]))
+        avatar_svg = OUT / "avatar" / f"{name}.svg"
+        avatar_svg.write_text(avatar(title, defs, body, FIT[name]))
+        if rsvg:
+            render_avatar_pngs(name, avatar_svg, rsvg)
     print(f"wrote {OUT.relative_to(ROOT)}")
+    if rsvg:
+        print(f"wrote {PNG_OUT.relative_to(ROOT)}/{{glim,wisp,nocti}}/avatar")
 
 
 if __name__ == "__main__":

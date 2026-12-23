@@ -54,7 +54,7 @@ svg/                                brand icons, by shape then theme
     └── light/                      35 shapes for the Phosphor-Light cursor theme
 
 png/
-└── mascot/                         the illustrated mascots, as PNG images
+└── mascot/                         the mascots as PNG images
     ├── phee/                       one folder for each mascot
     │   ├── avatar/
     │   │   ├── square/<pose>.png   1024 × 1024 profile pictures
@@ -63,14 +63,17 @@ png/
     ├── aster/                      the same layout
     ├── tavi/
     ├── cande/
-    └── nocti/                      emoji/ only
+    ├── vesper/
+    ├── nocti/                      512 × 512 rendered avatars and 128 × 128 emojis
+    ├── glim/                       512 × 512 rendered avatars
+    └── wisp/                       512 × 512 rendered avatars
 
 scripts/
 ├── variants.py                     glow fix for the framed icons + circle
 │                                   variant generator (see below)
 ├── check.py                        accessibility, prose and generated SVG check,
 │                                   run by CI
-├── mascots.py                      generates svg/mascot
+├── mascots.py                      generates svg/mascot and drawn mascot PNG avatars
 ├── cursors.py                      generates svg/cursor and XCursor themes
 ├── test_cursors.py                 verifies XCursor binaries and aliases
 └── build-release.sh                builds the release archive apps pin
@@ -153,8 +156,8 @@ The avatar variants are in the same gradient ring as `svg/circle`. Their framing
 smallest sizes of Discord after the round crop. `FIT` in the script sets the framing of each avatar. `MARK_SCALE`
 makes a standalone drawing smaller when its glow goes past the edge of the canvas.
 
-To render one avatar for upload, use
-`rsvg-convert -w 1024 svg/mascot/avatar/glim.svg -o glim.png`.
+The script also renders each avatar SVG to 512 × 512 square and circle PNGs under `png/mascot/<name>/avatar/`.
+To render a larger size on demand, run `rsvg-convert -w 1024 svg/mascot/avatar/glim.svg -o glim.png`.
 
 ### Illustrated mascots
 
@@ -167,7 +170,8 @@ to change it.
 | `aster` | Aster, the Afterglow mascot. She has long, straight violet hair with rose ends, a star clip and long dark gloves. |
 | `tavi` | Tavi (Octavia), the Facet mascot. She has a short silver bob with blue and violet ends, a gem clip, glasses and a white coat with crystal panels. |
 | `cande` | Cande (Candela), the Lambent mascot. She has wavy violet and rose hair in a low tie, gold earrings and a cream cardigan. |
-| `nocti` | The jellyfish of the drawn mascots, as emojis only. |
+| `vesper` | Vesper (Vess), the Lanthorn mascot. She has honey-amber hair in a braided crown with violet tips, amber eyes, an indigo capelet and a Lanthorn pendant. |
+| `nocti` | The jellyfish of the drawn mascots. Its emojis are PNG sources, and `scripts/mascots.py` renders its 512 × 512 PNG avatars from SVG. |
 
 `avatar/square/` holds the profile pictures, 1024 × 1024 with no transparency. `avatar/circle/` holds the same
 pictures cut to a circle on a transparent background. The name of a file tells the pose, for example
