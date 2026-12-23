@@ -1,0 +1,12 @@
+<!-- SPDX-FileCopyrightText: 2026 Phosphor Works Team -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<svg viewBox="184 184 656 656" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Mullion</title>
+  <!-- Mullion mark: deep gradient for light backgrounds. -->
+  <defs><linearGradient id="m" x1="330" y1="250" x2="694" y2="780" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#075985"/><stop offset="0.55" stop-color="#4C1D95"/><stop offset="1" stop-color="#881337"/></linearGradient></defs>
+  <g fill="url(#m)">
+    <path d="M252 824 V476 A260 260 0 0 1 460 221.3 V824 Z"/>
+    <path d="M512 564 V216 A260 260 0 0 1 772 476 V564 Z"/>
+    <path d="M512 824 V616 H772 V824 Z"/>
+  </g>
+</svg>

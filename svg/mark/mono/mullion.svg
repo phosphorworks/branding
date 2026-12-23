@@ -1,0 +1,11 @@
+<!-- SPDX-FileCopyrightText: 2026 Phosphor Works Team -->
+<!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
+<svg viewBox="184 184 656 656" xmlns="http://www.w3.org/2000/svg" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Mullion</title>
+  <!-- Mullion mark: single color via currentColor (inherits text color). -->
+  <g fill="currentColor">
+    <path d="M252 824 V476 A260 260 0 0 1 460 221.3 V824 Z"/>
+    <path d="M512 564 V216 A260 260 0 0 1 772 476 V564 Z"/>
+    <path d="M512 824 V616 H772 V824 Z"/>
+  </g>
+</svg>
