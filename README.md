@@ -23,6 +23,7 @@ svg/                                brand icons, by shape then theme
 │   │   ├── illume.svg              Illume image viewer
 │   │   ├── lanthorn.svg            Lanthorn greeter
 │   │   ├── mullion.svg             Mullion layout editor
+│   │   ├── stria.svg               Stria programming language
 │   │   ├── plasmazones.svg         PlasmaZones app icon
 │   │   ├── plasmazones-editor.svg  PlasmaZones layout editor
 │   │   └── plasmazones-settings.svg PlasmaZones settings
@@ -41,7 +42,8 @@ svg/                                brand icons, by shape then theme
     │   ├── cresset.svg
     │   ├── illume.svg
     │   ├── lanthorn.svg
-    │   └── mullion.svg
+    │   ├── mullion.svg
+    │   └── stria.svg
     ├── light/                      deep gradient, for light backgrounds
     └── mono/                       single color via currentColor
 ├── mascot/                         the mascots, generated (see below)
@@ -123,6 +125,7 @@ The inner content makes each icon different:
 | `illume` | An almond eye of two crescent lids, with a small sun of eight rays as its iris |
 | `lanthorn` | A hand lantern with a ring to carry it, a cap and two curved panes, which holds a four-pointed glint of light |
 | `mullion` | A round-arch window that a vertical mullion and a crossbar divide into three unequal panes |
+| `stria` | Three parallel tapered ribbons that curve into an S |
 
 ## Use
 

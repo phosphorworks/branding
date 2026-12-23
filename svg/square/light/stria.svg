@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Stria: three parallel tapered ribbons curving into an S, in the Phosphor family. -->
+<svg width="1024" height="1024" viewBox="96 96 832 832" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Stria</title>
+  <desc id="desc">Three parallel tapered ribbons curve into an S inside a gradient frame.</desc>
+  <defs>
+    <linearGradient id="gBorder" x1="120" y1="120" x2="904" y2="904" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0EA5E9"/>
+      <stop offset="0.45" stop-color="#3B82F6"/>
+      <stop offset="0.75" stop-color="#7C3AED"/>
+      <stop offset="1" stop-color="#E11D48"/>
+    </linearGradient>
+
+    <!-- Light-variant inner panel uses the brand palette tinted
+         ~25% over the off-white base so the surface echoes the
+         border sweep instead of reading as a blank white card. -->
+    <linearGradient id="gBgLight" x1="120" y1="120" x2="904" y2="904" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#BCE4F9"/>
+      <stop offset="0.45" stop-color="#C7DBFC"/>
+      <stop offset="0.75" stop-color="#D7C9FA"/>
+      <stop offset="1" stop-color="#F0C2D1"/>
+    </linearGradient>
+
+    <!-- Foreground sits on the pastel-tinted panel, dropped two
+         shades to sky-800, blue-700, violet-800 and rose-900 so
+         the motif stays high-contrast across the whole sweep. -->
+    <linearGradient id="gZones" x1="320" y1="240" x2="704" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#075985"/>
+      <stop offset="0.40" stop-color="#1D4ED8"/>
+      <stop offset="0.72" stop-color="#5B21B6"/>
+      <stop offset="1" stop-color="#881337"/>
+    </linearGradient>
+
+    <filter id="fPanelShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feOffset dx="0" dy="10" in="SourceAlpha" result="off"/>
+      <feGaussianBlur stdDeviation="12" in="off" result="blur"/>
+      <feColorMatrix in="blur" type="matrix"
+        values="0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0 0
+                0 0 0 0.18 0" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="clip">
+      <rect x="132" y="132" width="760" height="760" rx="170"/>
+    </clipPath>
+  </defs>
+
+  <rect x="96" y="96" width="832" height="832" rx="190" fill="url(#gBorder)"/>
+  <rect x="132" y="132" width="760" height="760" rx="170" fill="url(#gBgLight)" filter="url(#fPanelShadow)"/>
+
+  <g clip-path="url(#clip)">
+    <!-- Volumetric accent glows -->
+    <path data-glow="320 310 440" d="M722.4 132 A440 440 0 0 1 132 707.8 L132 302 A170 170 0 0 1 302 132 L722 132 A170 170 0 0 1 722.4 132 Z" fill="#0EA5E9" opacity="0.10"/>
+    <path data-glow="790 580 460" d="M452 892 A460 460 0 0 1 685.6 132 L722 132 A170 170 0 0 1 892 302 L892 722 A170 170 0 0 1 722 892 L452 892 Z" fill="#7C3AED" opacity="0.10"/>
+    <path data-glow="740 360 390" d="M892 719.2 A390 390 0 0 1 423.6 132 L722 132 A170 170 0 0 1 892 302 L892 719.2 Z" fill="#E11D48" opacity="0.08"/>
+
+    <!-- Three parallel tapered ribbons sweeping into an S. -->
+    <g fill="url(#gZones)" data-circle-scale="0.93">
+      <path d="M595.8 348.2 C587.0 346.2 558.5 336.8 543.0 335.9 C527.6 335.0 513.9 339.4 503.2 342.9 C492.6 346.3 484.8 351.8 478.9 356.6 C473.1 361.5 470.0 366.2 467.9 372.0 C465.8 377.8 464.5 383.3 466.4 391.4 C468.3 399.4 471.1 409.4 479.2 420.4 C487.2 431.3 498.1 443.2 514.7 457.0 C531.2 470.9 559.4 486.1 578.4 503.4 C597.4 520.7 616.4 540.5 628.8 560.8 C641.3 581.0 650.1 603.3 653.0 624.9 C656.0 646.6 653.6 670.5 646.5 690.7 C639.4 710.9 625.9 730.4 610.4 745.9 C594.9 761.5 574.9 773.1 553.4 784.1 C531.9 795.0 493.6 806.9 481.6 811.5 C495.0 810.6 537.0 813.3 561.8 806.1 C586.7 799.0 611.3 785.7 630.8 768.6 C650.4 751.4 669.0 728.2 679.0 703.5 C689.0 678.7 693.5 647.5 690.9 620.3 C688.2 593.0 677.5 564.6 663.2 539.9 C649.0 515.2 626.0 491.4 605.5 472.1 C585.1 452.8 556.0 436.7 540.6 424.2 C525.2 411.6 519.0 403.5 513.2 396.7 C507.4 389.9 507.3 385.5 505.8 383.2 C504.4 380.9 504.7 383.2 504.5 382.7 C504.2 382.3 502.4 382.8 504.3 380.7 C506.2 378.7 508.8 374.2 515.8 370.7 C522.7 367.1 532.5 363.1 545.9 359.3 C559.2 355.6 587.5 350.1 595.8 348.2 Z" opacity="0.68"/>
+      <path d="M668.5 295.4 C655.5 290.3 615.4 270.0 590.4 264.8 C565.4 259.5 540.6 260.9 518.6 263.7 C496.7 266.5 476.1 272.8 458.8 281.8 C441.4 290.8 425.7 303.1 414.7 317.5 C403.6 331.9 395.3 350.3 392.7 368.4 C390.2 386.6 392.3 407.4 399.2 426.6 C406.2 445.8 418.1 465.4 434.3 483.6 C450.5 501.7 477.8 520.0 496.7 535.7 C515.7 551.4 535.2 564.4 548.0 577.9 C560.8 591.4 568.3 604.8 573.5 616.7 C578.7 628.5 579.8 639.0 579.1 649.1 C578.4 659.3 575.4 668.4 569.4 677.4 C563.3 686.4 554.8 695.6 542.9 703.0 C531.1 710.4 516.0 717.5 498.1 721.8 C480.3 726.2 459.7 727.9 435.9 729.0 C412.2 730.1 368.9 728.7 355.5 728.6 C368.5 733.7 408.6 754.0 433.6 759.2 C458.6 764.5 483.4 763.1 505.4 760.3 C527.3 757.5 547.9 751.2 565.2 742.2 C582.6 733.2 598.3 720.9 609.3 706.5 C620.4 692.1 628.7 673.7 631.3 655.6 C633.8 637.4 631.7 616.6 624.8 597.4 C617.8 578.2 605.9 558.6 589.7 540.4 C573.5 522.3 546.2 504.0 527.3 488.3 C508.3 472.6 488.8 459.6 476.0 446.1 C463.2 432.6 455.7 419.2 450.5 407.3 C445.3 395.5 444.2 385.0 444.9 374.9 C445.6 364.7 448.6 355.6 454.6 346.6 C460.7 337.6 469.2 328.4 481.1 321.0 C492.9 313.6 508.0 306.5 525.9 302.2 C543.7 297.8 564.3 296.1 588.1 295.0 C611.8 293.9 655.1 295.3 668.5 295.4 Z"/>
+      <path d="M542.4 212.5 C529.0 213.4 487.0 210.7 462.2 217.9 C437.3 225.0 412.7 238.3 393.2 255.4 C373.6 272.6 355.0 295.8 345.0 320.5 C335.0 345.3 330.5 376.5 333.1 403.7 C335.8 431.0 346.5 459.4 360.8 484.1 C375.0 508.8 398.0 532.6 418.5 551.9 C438.9 571.2 468.0 587.3 483.4 599.8 C498.8 612.4 505.0 620.5 510.8 627.3 C516.6 634.1 516.7 638.5 518.2 640.8 C519.6 643.1 519.3 640.8 519.5 641.3 C519.8 641.7 521.6 641.2 519.7 643.3 C517.8 645.3 515.2 649.8 508.2 653.3 C501.3 656.9 491.5 660.9 478.1 664.7 C464.8 668.4 436.5 673.9 428.2 675.8 C437.0 677.8 465.5 687.2 481.0 688.1 C496.4 689.0 510.1 684.6 520.8 681.1 C531.4 677.7 539.2 672.2 545.1 667.4 C550.9 662.5 554.0 657.8 556.1 652.0 C558.2 646.2 559.5 640.7 557.6 632.6 C555.7 624.6 552.9 614.6 544.8 603.6 C536.8 592.7 525.9 580.8 509.3 567.0 C492.8 553.1 464.6 537.9 445.6 520.6 C426.6 503.3 407.6 483.5 395.2 463.2 C382.7 443.0 373.9 420.7 371.0 399.1 C368.0 377.4 370.4 353.5 377.5 333.3 C384.6 313.1 398.1 293.6 413.6 278.1 C429.1 262.5 449.1 250.9 470.6 239.9 C492.1 229.0 530.4 217.1 542.4 212.5 Z" opacity="0.68"/>
+    </g>
+  </g>
+</svg>
