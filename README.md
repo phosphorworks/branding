@@ -22,6 +22,7 @@ svg/                                brand icons, by shape then theme
 │   │   ├── cresset.svg             Cresset file explorer
 │   │   ├── illume.svg              Illume image viewer
 │   │   ├── lanthorn.svg            Lanthorn greeter
+│   │   ├── mullion.svg             Mullion layout editor
 │   │   ├── plasmazones.svg         PlasmaZones app icon
 │   │   ├── plasmazones-editor.svg  PlasmaZones layout editor
 │   │   └── plasmazones-settings.svg PlasmaZones settings
@@ -39,7 +40,8 @@ svg/                                brand icons, by shape then theme
     │   ├── glisten.svg
     │   ├── cresset.svg
     │   ├── illume.svg
-    │   └── lanthorn.svg
+    │   ├── lanthorn.svg
+    │   └── mullion.svg
     ├── light/                      deep gradient, for light backgrounds
     └── mono/                       single color via currentColor
 ├── mascot/                         the mascots, generated (see below)
@@ -115,6 +117,7 @@ The inner content makes each icon different:
 | `cresset` | A beacon fire, with a three-tongued flame in a crescent bowl on a tapered pole |
 | `illume` | An almond eye of two crescent lids, with a small sun of eight rays as its iris |
 | `lanthorn` | A hand lantern with a ring to carry it, a cap and two curved panes, which holds a four-pointed glint of light |
+| `mullion` | A round-arch window that a vertical mullion and a crossbar divide into three unequal panes |
 
 ## Use
 
@@ -249,7 +252,9 @@ reproducible. The script runs `scripts/check.py` first. That check requires each
 
 `svg/circle/{dark,light}/` holds a round-framed copy of each framed icon, for avatars, Discord and social cards.
 The rounded square becomes a circle with the same 36-unit border (outer radius 416, panel radius 380). The artwork
-does not change. These files are generated. To change one, edit the square icon and run the script again.
+does not change, with one exception. If the artwork has corners outside the circle, add `data-circle-scale` to its
+group in the square icon, for example `data-circle-scale="0.86"`. The script then draws the group at that scale in the
+circle. These files are generated. To change one, edit the square icon and run the script again.
 
 The accent glows are circles larger than the panel. Browsers and librsvg cut them with a `clipPath`. QtSvg draws
 icons for KDE and ignores `clipPath`, so the glows colored the transparent corners outside the frame. Thus the script
