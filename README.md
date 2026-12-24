@@ -68,6 +68,7 @@ png/
     ├── tavi/
     ├── cande/
     ├── vesper/
+    ├── rhea/
     ├── nocti/                      512 × 512 avatars, 1200 × 480 banner and 128 × 128 emojis
     ├── glim/                       512 × 512 avatars and 1200 × 480 banner
     └── wisp/                       512 × 512 avatars and 1200 × 480 banner
@@ -180,6 +181,7 @@ to change it.
 | `tavi` | Tavi (Octavia), the Facet mascot. She has a short silver bob with blue and violet ends, a gem clip, glasses and a white coat with crystal panels. |
 | `cande` | Cande (Candela), the Lambent mascot. She has wavy violet and rose hair in a low tie, gold earrings and a cream cardigan. |
 | `vesper` | Vesper (Vess), the Lanthorn mascot. She has honey-amber hair in a braided crown with violet tips, amber eyes, an indigo capelet and a Lanthorn pendant. |
+| `rhea` | Rhea, the Stria mascot. She has midnight-teal hair in a high ponytail with cyan, blue and rose inner streaks, aqua-cyan eyes, a pearl-white asymmetric vest-coat with three gradient seams, a navy mock-neck and Stria S clasps. |
 | `nocti` | The jellyfish of the drawn mascots. Its emojis are PNG sources, and `scripts/mascots.py` renders its 512 × 512 PNG avatars and 1200 × 480 PNG banner from SVG. |
 
 `avatar/square/` holds the profile pictures, 1024 × 1024 with no transparency. `avatar/circle/` holds the same
